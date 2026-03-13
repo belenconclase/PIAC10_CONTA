@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maestro de Contabilidad - Grado Superior</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .masa-drop {
+            min-height: 100px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .masa-drop:hover {
+            filter: brightness(0.95);
+            transform: scale(1.01);
+        }
+        .cuenta-card {
+            cursor: pointer;
+            user-select: none;
+        }
+        .hidden-section {
+            display: none;
+        }
+        /* Estilos específicos para los cubos de colores solicitados */
+        .color-anc { background-color: #fef9c3; border-color: #facc15; } /* Amarillo */
+        .color-ac { background-color: #e0f2fe; border-color: #38bdf8; }  /* Azul Cielo */
+        .color-pn { background-color: #fce7f3; border-color: #f472b6; }  /* Rosa (Pink) */
+        .color-pnc { background-color: #f3e8ff; border-color: #a855f7; } /* Púrpura */
+        .color-pc { background-color: #fae8ff; border-color: #d946ef; }  /* Malva */
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Navegación -->
+    <nav class="bg-blue-900 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight">App Contabilidad: PGC y Balance</h1>
+            <div class="space-x-4 flex overflow-x-auto">
+                <button onclick="showSection('teoria')" class="hover:underline whitespace-nowrap">Teoría</button>
+                <button onclick="showSection('balance')" class="hover:underline whitespace-nowrap">Balance Colores</button>
+                <button onclick="showSection('quiz')" class="hover:underline whitespace-nowrap">V/F</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Teoría -->
+    <section id="teoria" class="container mx-auto p-6 max-w-4xl">
+        <div class="bg-white p-8 rounded-lg shadow-lg border-l-8 border-blue-600">
+            <h2 class="text-3xl font-bold mb-4 text-blue-900">La Cuenta Contable</h2>
+            <p class="text-lg leading-relaxed mb-6">
+                La cuenta es el instrumento que utiliza la contabilidad para representar los distintos elementos patrimoniales y los hechos económicos de la empresa. Cada cuenta registra de forma ordenada las variaciones (aumentos y disminuciones) que experimenta un elemento a lo largo del tiempo.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6 bg-blue-50 p-6 rounded-md">
+                <div>
+                    <h3 class="font-bold text-blue-800 mb-2">Estructura del Cuadro de Cuentas</h3>
+                    <ul class="list-disc ml-5 space-y-2 text-sm">
+                        <li><strong>Grupo:</strong> Primer dígito (Ej: 2 Inmovilizado).</li>
+                        <li><strong>Subgrupo:</strong> Dos dígitos (Ej: 21 Inmovilizaciones materiales).</li>
+                        <li><strong>Cuenta:</strong> Tres dígitos (Ej: 211 Construcciones).</li>
+                        <li><strong>Subcuenta:</strong> Cuatro o más dígitos (Ej: 2110).</li>
+                    </ul>
+                </div>
+                <div class="flex items-center justify-center border-2 border-dashed border-blue-300 rounded p-4 text-center">
+                    <p class="italic text-slate-500 text-sm">
+                        "El dominio de la jerarquía del PGC es la base para una contabilización profesional y rigurosa."
+                    </p>
+                </div>
+            </div>
+            <button onclick="showSection('balance')" class="mt-8 bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition">Ir al Balance de Colores →</button>
+        </div>
+    </section>
+
+    <!-- Sección Balance Interactivo con Colores Personalizados -->
+    <section id="balance" class="container mx-auto p-4 md:p-6 hidden-section">
+        <h2 class="text-2xl font-bold mb-4 text-center text-blue-900">Balance de Situación por Masas</h2>
+        <p class="text-center mb-6 text-slate-600 italic">Selecciona una cuenta y pulsa sobre el cubo de color correspondiente.</p>
+        
+        <div class="grid lg:grid-cols-4 gap-6">
+            <!-- Cuentas Pendientes -->
+            <div class="lg:col-span-1 bg-white p-4 rounded shadow border-t-4 border-blue-500 h-fit">
+                <h3 class="font-bold mb-4 border-b pb-2 flex justify-between items-center">
+                    Cuentas
+                    <span id="counter" class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">0/17</span>
+                </h3>
+                <div id="pool-cuentas" class="flex flex-wrap lg:flex-col gap-2 max-h-[500px] overflow-y-auto pr-2">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+
+            <!-- Estructura Balance Cubos -->
+            <div class="lg:col-span-3 grid md:grid-cols-2 gap-6 bg-white p-6 rounded shadow border-2 border-slate-200">
+                <!-- COLUMNA ACTIVO -->
+                <div class="space-y-6">
+                    <h3 class="bg-green-700 text-white p-2 font-bold text-center rounded uppercase tracking-widest shadow">Activo</h3>
+                    
+                    <!-- Cubo Amarillo -->
+                    <div id="ANC" class="masa-drop color-anc border-2 p-4 rounded-lg shadow-inner">
+                        <span class="text-xs font-black text-yellow-800 uppercase tracking-tighter">Activo No Corriente (Amarillo)</span>
+                        <div class="content mt-3 flex flex-wrap gap-2"></div>
+                    </div>
+                    
+                    <!-- Cubo Azul Cielo -->
+                    <div id="AC" class="masa-drop color-ac border-2 p-4 rounded-lg shadow-inner">
+                        <span class="text-xs font-black text-sky-800 uppercase tracking-tighter">Activo Corriente (Azul Cielo)</span>
+                        <div class="content mt-3 flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA NETO Y PASIVO -->
+                <div class="space-y-6">
+                    <h3 class="bg-red-700 text-white p-2 font-bold text-center rounded uppercase tracking-widest shadow">Neto y Pasivo</h3>
+                    
+                    <!-- Cubo Pink -->
+                    <div id="PN" class="masa-drop color-pn border-2 p-4 rounded-lg shadow-inner">
+                        <span class="text-xs font-black text-pink-800 uppercase tracking-tighter">Patrimonio Neto (Rosa)</span>
+                        <div class="content mt-3 flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Cubo Púrpura -->
+                    <div id="PNC" class="masa-drop color-pnc border-2 p-4 rounded-lg shadow-inner">
+                        <span class="text-xs font-black text-purple-800 uppercase tracking-tighter">Pasivo No Corriente (Púrpura)</span>
+                        <div class="content mt-3 flex flex-wrap gap-2"></div>
+                    </div>
+                    
+                    <!-- Cubo Malva -->
+                    <div id="PC" class="masa-drop color-pc border-2 p-4 rounded-lg shadow-inner">
+                        <span class="text-xs font-black text-fuchsia-800 uppercase tracking-tighter">Pasivo Corriente (Malva)</span>
+                        <div class="content mt-3 flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 text-center flex justify-center gap-4">
+            <button onclick="checkBalance()" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold shadow-lg hover:bg-green-700 transition transform hover:scale-105">Validar Balance</button>
+            <button onclick="resetBalance()" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-lg font-bold hover:bg-slate-300 transition">Reiniciar</button>
+        </div>
+    </section>
+
+    <!-- Sección Quiz V/F -->
+    <section id="quiz" class="container mx-auto p-6 hidden-section max-w-3xl">
+        <h2 class="text-2xl font-bold mb-6 text-blue-900 border-b pb-2 text-center">Evaluación: Estructura del PGC</h2>
+        <div id="quiz-container" class="space-y-4"></div>
+        <div class="mt-10 p-6 bg-white rounded shadow text-center">
+            <button onclick="checkQuiz()" class="bg-blue-600 text-white px-10 py-4 rounded-lg font-bold hover:bg-blue-700 shadow-lg">Finalizar Evaluación</button>
+            <div id="quiz-result" class="mt-6 p-4 rounded-lg text-xl font-bold hidden"></div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-800 text-slate-400 p-8 mt-12 text-center text-sm">
+        Material educativo: Grado Superior Administración y Finanzas <br>
+        Jerarquía del PGC y Masas Patrimoniales (Colores pedagógicos)
+    </footer>
+
+    <script>
+        const cuentasData = [
+            { id: '100', nombre: '(100) Capital Social', masa: 'PN' },
+            { id: '206', nombre: '(206) Aplicaciones Informáticas', masa: 'ANC' },
+            { id: '211', nombre: '(211) Construcciones', masa: 'ANC' },
+            { id: '217', nombre: '(217) Equipos Procesos Info', masa: 'ANC' },
+            { id: '216', nombre: '(216) Mobiliario', masa: 'ANC' },
+            { id: '300', nombre: '(300) Mercaderías', masa: 'AC' },
+            { id: '472', nombre: '(472) HP IVA Soportado', masa: 'AC' },
+            { id: '430', nombre: '(430) Clientes', masa: 'AC' },
+            { id: '570', nombre: '(570) Caja, euros', masa: 'AC' },
+            { id: '572', nombre: '(572) Bancos c/c', masa: 'AC' },
+            { id: '170', nombre: '(170) Deudas l/p Entidades Créd.', masa: 'PNC' },
+            { id: '173', nombre: '(173) Proveedores Inmov. l/p', masa: 'PNC' },
+            { id: '523', nombre: '(523) Prov. Inmov. c/p', masa: 'PC' },
+            { id: '410', nombre: '(410) Acreedores Prest. Serv.', masa: 'PC' },
+            { id: '400', nombre: '(400) Proveedores', masa: 'PC' },
+            { id: '4750', nombre: '(4750) HP Acreedora IVA', masa: 'PC' },
+            { id: '520', nombre: '(520) Deudas c/p Entidades Créd.', masa: 'PC' }
+        ];
+
+        const preguntas = [
+            { q: "La cuenta (211) pertenece al subgrupo Inmovilizaciones materiales.", a: true },
+            { q: "La subcuenta (472) pertenece al grupo Administraciones Públicas.", a: true },
+            { q: "La cuenta (572) pertenece al subgrupo Cuentas personales de deudores y acreedores.", a: false },
+            { q: "La cuenta (170) pertenece al subgrupo Préstamos recibidos y otros conceptos análogos.", a: true },
+            { q: "La cuenta (400) pertenece al subgrupo Inversiones financieras a corto plazo.", a: false },
+            { q: "La subcuenta (523) se denomina Proveedores de inmovilizado a corto plazo.", a: true },
+            { q: "La cuenta (206) pertenece al subgrupo Inmovilizaciones intangibles.", a: true },
+            { q: "La cuenta (300) pertenece al subgrupo Otros aprovisionamientos.", a: false },
+            { q: "La subcuenta (410) se denomina Acreedores por prestaciones de servicios.", a: true },
+            { q: "La cuenta (570) pertenece al subgrupo Inversiones financieras en partes vinculadas.", a: false }
+        ];
+
+        let cuentaSeleccionada = null;
+        let cuentasColocadas = 0;
+
+        function init() {
+            renderPool();
+            renderQuiz();
+            updateCounter();
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById(id).classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+        }
+
+        function renderPool() {
+            const pool = document.getElementById('pool-cuentas');
+            pool.innerHTML = '';
+            cuentasData.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = "cuenta-card bg-white border border-slate-300 p-2 text-xs rounded hover:border-blue-500 hover:bg-blue-50 text-left shadow-sm transition-all";
+                btn.innerText = c.nombre;
+                btn.onclick = () => selectCuenta(c, btn);
+                pool.appendChild(btn);
+            });
+            cuentasColocadas = 0;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            document.getElementById('counter').innerText = `${cuentasColocadas}/${cuentasData.length}`;
+        }
+
+        function selectCuenta(cuenta, element) {
+            cuentaSeleccionada = { data: cuenta, element: element };
+            document.querySelectorAll('.cuenta-card').forEach(c => {
+                c.classList.remove('ring-2', 'ring-blue-600', 'bg-blue-50');
+            });
+            element.classList.add('ring-2', 'ring-blue-600', 'bg-blue-50');
+        }
+
+        document.querySelectorAll('.masa-drop').forEach(masa => {
+            masa.onclick = () => {
+                if (cuentaSeleccionada) {
+                    const targetContent = masa.querySelector('.content');
+                    const item = document.createElement('span');
+                    item.className = "bg-white px-2 py-1 text-[10px] rounded border border-slate-300 shadow-sm flex items-center gap-2 animate-pulse";
+                    item.innerHTML = `<b>${cuentaSeleccionada.data.id}</b> <button class="text-red-500 hover:text-red-700 font-bold" onclick="removeCuenta(this, '${cuentaSeleccionada.data.id}')">×</button>`;
+                    item.dataset.masaCorrecta = cuentaSeleccionada.data.masa;
+                    
+                    targetContent.appendChild(item);
+                    cuentaSeleccionada.element.classList.add('hidden');
+                    cuentaSeleccionada = null;
+                    cuentasColocadas++;
+                    updateCounter();
+                    setTimeout(() => item.classList.remove('animate-pulse'), 500);
+                }
+            };
+        });
+
+        function removeCuenta(btn, id) {
+            const item = btn.parentElement;
+            item.remove();
+            const originalBtn = Array.from(document.querySelectorAll('.cuenta-card')).find(b => b.innerText.includes(`(${id})`));
+            if (originalBtn) originalBtn.classList.remove('hidden', 'ring-2', 'ring-blue-600', 'bg-blue-50');
+            cuentasColocadas--;
+            updateCounter();
+            event.stopPropagation();
+        }
+
+        function checkBalance() {
+            let correctas = 0, totales = 0;
+            const drops = document.querySelectorAll('.masa-drop');
+            
+            drops.forEach(masa => {
+                const idMasa = masa.id;
+                masa.querySelectorAll('.content span').forEach(item => {
+                    totales++;
+                    if (item.dataset.masaCorrecta === idMasa) {
+                        item.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                        item.classList.remove('bg-white', 'border-slate-300');
+                        correctas++;
+                    } else {
+                        item.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                        item.classList.remove('bg-white', 'border-slate-300');
+                    }
+                });
+            });
+
+            if (totales === 0) {
+                alert("Por favor, sitúa alguna cuenta en los cubos primero.");
+                return;
+            }
+            
+            const feedback = document.createElement('div');
+            feedback.className = "fixed top-20 left-1/2 transform -translate-x-1/2 bg-blue-900 text-white px-6 py-3 rounded-full shadow-2xl z-[60] font-bold";
+            feedback.innerText = `Resultado: ${correctas} de ${totales} correctas`;
+            document.body.appendChild(feedback);
+            setTimeout(() => feedback.remove(), 3000);
+        }
+
+        function resetBalance() {
+            document.querySelectorAll('.masa-drop .content').forEach(c => c.innerHTML = '');
+            renderPool();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            preguntas.forEach((p, index) => {
+                const div = document.createElement('div');
+                div.className = "bg-white p-4 rounded shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-slate-300 transition-all";
+                div.innerHTML = `<p class="text-slate-700 font-medium">${index + 1}. ${p.q}</p>
+                    <div class="flex gap-2">
+                        <button onclick="setAnswer(${index}, true, this)" class="bg-slate-50 px-4 py-2 rounded border hover:bg-slate-100 transition">Verdadero</button>
+                        <button onclick="setAnswer(${index}, false, this)" class="bg-slate-50 px-4 py-2 rounded border hover:bg-slate-100 transition">Falso</button>
+                    </div>`;
+                container.appendChild(div);
+            });
+        }
+
+        let userAnswers = {};
+        function setAnswer(idx, val, btn) {
+            userAnswers[idx] = val;
+            btn.parentElement.querySelectorAll('button').forEach(b => {
+                b.className = "bg-slate-50 px-4 py-2 rounded border hover:bg-slate-100 transition";
+            });
+            btn.className = "bg-blue-600 text-white px-4 py-2 rounded border border-blue-700 font-bold shadow-inner";
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            const container = document.getElementById('quiz-container');
+            preguntas.forEach((p, i) => {
+                const isCorrect = userAnswers[i] === p.a;
+                if (isCorrect) score++;
+                const item = container.children[i];
+                item.classList.replace('border-slate-300', isCorrect ? 'border-green-500' : 'border-red-500');
+                item.classList.add(isCorrect ? 'bg-green-50' : 'bg-red-50');
+            });
+            const res = document.getElementById('quiz-result');
+            res.classList.remove('hidden');
+            res.innerHTML = `Puntuación: ${score}/${preguntas.length} <br> <span class="text-sm font-normal">${score >= 7 ? '¡Excelente!' : 'Sigue repasando el cuadro de cuentas.'}</span>`;
+            res.className = `mt-6 p-4 rounded-lg text-xl font-bold ${score >= 7 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
